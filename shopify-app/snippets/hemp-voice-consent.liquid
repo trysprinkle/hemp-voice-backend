@@ -1,0 +1,141 @@
+{% comment %}
+  Hemp Voice — advocacy consent checkbox (standard Shopify stores)
+
+  Renders an optional, unchecked-by-default consent checkbox that stores the
+  customer's authorization as the cart attribute `hemp_voice_consent`
+  ("yes"/"no") plus `hemp_voice_consent_version`. Cart attributes persist to
+  the completed order, where Shopify Flow picks them up.
+
+  Install: render inside your main cart form (see docs/package-b-standard-shopify.md)
+    {% render 'hemp-voice-consent' %}
+
+  Optional parameters:
+    message_url    — URL of the full advocacy message template
+    disclosure_url — URL of the privacy disclosure
+    version        — consent disclosure version (default "v1")
+
+  No external JavaScript libraries. Works in page carts and AJAX/drawer carts
+  (attribute changes are synced immediately via /cart/update.js).
+{% endcomment %}
+
+{%- liquid
+  assign hv_version = version | default: 'v1'
+  assign hv_message_url = message_url | default: '/pages/hemp-voice-message'
+  assign hv_disclosure_url = disclosure_url | default: '/pages/privacy-policy'
+  assign hv_checked = false
+  if cart.attributes.hemp_voice_consent == 'yes'
+    assign hv_checked = true
+  endif
+-%}
+
+<div class="hemp-voice-consent" aria-live="polite">
+  <h3 class="hemp-voice-consent__heading">Help Protect Hemp Access</h3>
+
+  <label class="hemp-voice-consent__label" for="hemp-voice-consent-checkbox">
+    {%- comment -%}
+      The hidden input guarantees an explicit "no" is written whenever the
+      checkbox is submitted unchecked, so stale "yes" values never survive a
+      deselection.
+    {%- endcomment -%}
+    <input type="hidden" name="attributes[hemp_voice_consent]" value="no">
+    <input
+      type="checkbox"
+      id="hemp-voice-consent-checkbox"
+      class="hemp-voice-consent__checkbox"
+      name="attributes[hemp_voice_consent]"
+      value="yes"
+      {% if hv_checked %}checked{% endif %}
+    >
+    <span>
+      I authorize this store to use my contact information and residential
+      address to send the disclosed hemp advocacy message on my behalf to my
+      U.S. senators and representative. I confirm the address provided is my
+      residential address.
+    </span>
+  </label>
+
+  <p class="hemp-voice-consent__supporting">
+    Optional. Your information will be securely shared with our advocacy
+    service to deliver the message you authorize. Your purchase is not
+    affected by your choice.
+    <a href="{{ hv_message_url }}" target="_blank" rel="noopener">Read the full message</a>
+    &middot;
+    <a href="{{ hv_disclosure_url }}" target="_blank" rel="noopener">Privacy disclosure</a>
+  </p>
+
+  <input type="hidden" name="attributes[hemp_voice_consent_version]" value="{{ hv_version }}">
+</div>
+
+<style>
+  .hemp-voice-consent {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .hemp-voice-consent__heading {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+  .hemp-voice-consent__label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .hemp-voice-consent__checkbox {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+  }
+  .hemp-voice-consent__supporting {
+    margin: 10px 0 0;
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+  @media (max-width: 480px) {
+    .hemp-voice-consent { padding: 12px; }
+  }
+</style>
+
+<script>
+  /* Hemp Voice consent sync — no external dependencies.
+     Writes the attribute to the cart immediately on toggle so drawer carts
+     and accelerated checkout paths that bypass the cart form submit still
+     carry the customer's current (never stale) choice. */
+  (function () {
+    var box = document.getElementById('hemp-voice-consent-checkbox');
+    if (!box || box.dataset.hvBound) return;
+    box.dataset.hvBound = '1';
+    box.addEventListener('change', function () {
+      var value = box.checked ? 'yes' : 'no';
+      box.disabled = true;
+      fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attributes: {
+            hemp_voice_consent: value,
+            hemp_voice_consent_version: '{{ hv_version }}'
+          }
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('cart update failed');
+        })
+        .catch(function () {
+          // Never represent the customer as authorized unless the save
+          // succeeded: revert the visual state on failure.
+          box.checked = value === 'yes' ? false : box.checked;
+        })
+        .finally(function () {
+          box.disabled = false;
+        });
+    });
+  })();
+</script>
