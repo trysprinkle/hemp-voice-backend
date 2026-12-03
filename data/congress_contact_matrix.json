@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "source": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml",
   "members": [
     {
@@ -6215,7 +6215,7 @@
       "chamber": "House",
       "state": "OK",
       "district": "01",
-      "legislator": "Kevin Hern",
+      "legislator": "Mark Tedford",
       "party": "Republican",
       "contact_form_url": "",
       "official_website": "",
