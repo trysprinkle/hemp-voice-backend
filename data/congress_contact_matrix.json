@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "source": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml",
   "members": [
     {
@@ -5923,16 +5923,16 @@
       "source_url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml"
     },
     {
-      "bioguide_id": "H001104",
+      "bioguide_id": "B000944",
       "chamber": "Senate",
       "state": "OH",
       "district": "Statewide",
-      "legislator": "Jon Husted",
-      "party": "Republican",
-      "contact_form_url": "https://www.husted.senate.gov/contact/",
-      "official_website": "https://www.husted.senate.gov",
-      "phone": "202-224-3353",
-      "form_url_status": "UNVERIFIED - source-provided link",
+      "legislator": "Sherrod Brown",
+      "party": "Democrat",
+      "contact_form_url": "",
+      "official_website": "",
+      "phone": "",
+      "form_url_status": "MISSING - manual research",
       "automation_status": "NOT TESTED",
       "captcha_status": "UNKNOWN",
       "last_verified_utc": "",
