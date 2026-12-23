@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "source": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml",
   "members": [
     {
@@ -1043,22 +1043,6 @@
       "source_url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml"
     },
     {
-      "bioguide_id": "G000585",
-      "chamber": "House",
-      "state": "CA",
-      "district": "34",
-      "legislator": "Jimmy Gomez",
-      "party": "Democrat",
-      "contact_form_url": "",
-      "official_website": "https://gomez.house.gov",
-      "phone": "202-225-6235",
-      "form_url_status": "MISSING - manual research",
-      "automation_status": "NOT TESTED",
-      "captcha_status": "UNKNOWN",
-      "last_verified_utc": "",
-      "source_url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml"
-    },
-    {
       "bioguide_id": "T000474",
       "chamber": "House",
       "state": "CA",
@@ -1420,22 +1404,6 @@
       "contact_form_url": "",
       "official_website": "https://hurd.house.gov",
       "phone": "202-225-4676",
-      "form_url_status": "MISSING - manual research",
-      "automation_status": "NOT TESTED",
-      "captcha_status": "UNKNOWN",
-      "last_verified_utc": "",
-      "source_url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.yaml"
-    },
-    {
-      "bioguide_id": "B000825",
-      "chamber": "House",
-      "state": "CO",
-      "district": "04",
-      "legislator": "Lauren Boebert",
-      "party": "Republican",
-      "contact_form_url": "",
-      "official_website": "https://boebert.house.gov",
-      "phone": "202-225-4761",
       "form_url_status": "MISSING - manual research",
       "automation_status": "NOT TESTED",
       "captcha_status": "UNKNOWN",
